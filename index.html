@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>摘下月亮送给你</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #0c1445 0%, #1a237e 100%);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Microsoft YaHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        
+        .firefly {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 200, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 200, 0.7);
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+            z-index: 2;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+            animation: glow 3s infinite alternate;
+            position: relative;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 20px;
+            z-index: -1;
+            animation: titleGlow 4s infinite alternate;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .subtitle::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent);
+            border-radius: 1px;
+        }
+        
+        .moon-container {
+            position: relative;
+            margin: 30px auto;
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+        }
+        
+        .moon {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #f9f3d0, #f0e6b3);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #f9f3d0, 0 0 100px #f9f3d0;
+            position: relative;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .moon::before {
+            content: "";
+            position: absolute;
+            top: 20%;
+            left: 25%;
+            width: 14%;
+            height: 14%;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+        }
+        
+        .moon::after {
+            content: "";
+            position: absolute;
+            bottom: 30%;
+            right: 20%;
+            width: 22%;
+            height: 22%;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 50%;
+        }
+        
+        .crater {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+        }
+        
+        .crater:nth-child(1) {
+            width: 8%;
+            height: 8%;
+            top: 35%;
+            left: 40%;
+        }
+        
+        .crater:nth-child(2) {
+            width: 6%;
+            height: 6%;
+            top: 60%;
+            left: 30%;
+        }
+        
+        .crater:nth-child(3) {
+            width: 4%;
+            height: 4%;
+            top: 45%;
+            right: 25%;
+        }
+        
+        .lake {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to top, rgba(12, 20, 69, 0.8), transparent);
+            z-index: 1;
+        }
+        
+        .lake::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.3;
+            animation: ripple 15s infinite linear;
+        }
+        
+        .gift-button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gift-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .gift-button:hover::before {
+            left: 100%;
+        }
+        
+        .gift-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .lunar-eclipse-hint {
+            position: absolute;
+            color: #E74C3C;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            pointer-events: none;
+            z-index: 35;
+            text-shadow: 
+                0 0 10px rgba(231, 76, 60, 0.8),
+                0 0 20px rgba(255, 107, 107, 0.6),
+                0 0 30px rgba(255, 255, 255, 0.3);
+            font-family: 'Microsoft YaHei', cursive, sans-serif;
+            letter-spacing: 1px;
+            animation: hintFloat 3s ease-in-out infinite;
+            max-width: 320px;
+            line-height: 1.4;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 10px 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .stick-person {
+            position: absolute;
+            width: 10px;
+            height: 200px;
+            z-index: 20;
+        }
+        
+        .stick-head {
+			position: relative;
+            width: 60px;
+            height: 60px;
+            background: #FFD700;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            overflow: visible;
+        }
+        
+        .stick-body,
+        .stick-leg-left,
+        .stick-leg-right {
+            position: absolute;
+            border-radius: 2px;
+        }
+        
+        .stick-body {
+            width: 5px;
+            height: 80px;
+            background: #FFFFFF;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .stick-arms {
+            width: 120px;
+            height: 5px;
+            background: #4ECDC4;
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .stick-hand-left {
+            width: 18px;
+            height: 18px;
+            background: #FFD700;
+            border-radius: 50%;
+            position: absolute;
+            top: 74px;
+            left: 50%;
+            transform: translateX(-60px);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            z-index: 22;
+        }
+        
+        .stick-hand-right {
+            width: 18px;
+            height: 18px;
+            background: #FFD700;
+            border-radius: 50%;
+            position: absolute;
+            top: 74px;
+            left: 50%;
+            transform: translateX(50px);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            z-index: 22;
+        }
+        
+        .stick-leg-left {
+            width: 3px;
+            height: 40px;
+            background: #FF6B6B;
+            top: 125px;
+            left: 50%;
+            transform: translateX(-15px) rotate(25deg);
+            transform-origin: top center;
+        }
+        
+        .stick-leg-right {
+            width: 3px;
+            height: 40px;
+            background: #FF6B6B;
+            top: 125px;
+            left: 50%;
+            transform: translateX(15px) rotate(-25deg);
+            transform-origin: top center;
+        }
+        
+        .ui-hidden {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+        
+        .ui-fade {
+            transition: opacity 1s ease-out !important;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            100% { text-shadow: 0 0 25px rgba(255, 255, 255, 0.9), 0 0 35px rgba(255, 255, 255, 0.7); }
+        }
+        
+        @keyframes titleGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+        
+        @keyframes ripple {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        @keyframes fireflyFly {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+            25% { transform: translate(20px, -30px) rotate(10deg); opacity: 1; }
+            50% { transform: translate(40px, 0) rotate(0deg); opacity: 0.8; }
+            75% { transform: translate(20px, 30px) rotate(-10deg); opacity: 0.9; }
+            100% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+        }
+        
+        @keyframes hintFloat {
+            0%, 100% { 
+                opacity: 0.9; 
+                transform: translateX(-50%) translateY(0px); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: translateX(-50%) translateY(-12px); 
+            }
+        }
+        
+        @keyframes lunarEclipseRealistic {
+            0% {
+                background: radial-gradient(circle at 30% 30%, #f9f3d0, #f0e6b3);
+                box-shadow: 0 0 60px #f9f3d0, 0 0 100px #f9f3d0;
+                filter: brightness(1) saturate(1);
+            }
+            25% {
+                background: radial-gradient(circle at 30% 30%, #f8e0c0, #e8c8a0);
+                box-shadow: 0 0 50px #f8e0c0, 0 0 80px #e8c8a0;
+                filter: brightness(0.9) saturate(1.1);
+            }
+            50% {
+                background: radial-gradient(circle at 30% 30%, #f5c9a8, #e6a88a, #d98a6a);
+                box-shadow: 0 0 45px #f5c9a8, 0 0 70px #e6a88a;
+                filter: brightness(0.85) saturate(1.2);
+            }
+            75% {
+                background: radial-gradient(circle at 30% 30%, #e8a88a, #d97a5a, #c95a4a, #b84a3a);
+                box-shadow: 0 0 40px #e8a88a, 0 0 60px #d97a5a;
+                filter: brightness(0.8) saturate(1.3);
+            }
+            100% {
+                background: radial-gradient(circle at 30% 30%, #d98a6a, #c96a4a, #b84a3a, #a83a2a);
+                box-shadow: 0 0 35px #d98a6a, 0 0 50px #c96a4a;
+                filter: brightness(0.75) saturate(1.4);
+            }
+        }
+        
+        @keyframes eclipsePulse {
+            0%, 100% {
+                box-shadow: 0 0 35px #d98a6a, 0 0 50px #c96a4a;
+                filter: brightness(0.75) saturate(1.4);
+            }
+            50% {
+                box-shadow: 0 0 45px #e8a88a, 0 0 65px #d97a5a;
+                filter: brightness(0.8) saturate(1.3);
+            }
+        }
+
+        @keyframes moonHintGlow {
+            0%, 100% {
+                box-shadow: 0 0 35px #d98a6a, 0 0 50px #c96a4a, 0 0 0px rgba(231, 76, 60, 0);
+            }
+            50% {
+                box-shadow: 0 0 35px #d98a6a, 0 0 50px #c96a4a, 0 0 15px rgba(231, 76, 60, 0.4);
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1002;
+            background: radial-gradient(circle, #ff6b6b, #4ecdc4, #ffd166);
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
+        }
+        
+        .heart-particle {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b6b;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 1000;
+            animation: floatHeart 20s infinite linear;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.8);
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .ambient-star {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            animation: ambientTwinkle 3s infinite ease-in-out;
+            box-shadow: 0 0 15px white;
+        }
+        
+        @keyframes ambientTwinkle {
+            0%, 100% { 
+                opacity: 0.4; 
+                transform: scale(1); 
+                box-shadow: 0 0 8px white;
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.5); 
+                box-shadow: 0 0 20px white;
+            }
+        }
+        
+        .envelope-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            overflow: auto;
+            font-family: 'Ma Shan Zheng', cursive, serif;
+            line-height: 1.75;
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.6rem;
+        }
+        
+        #password-modal .content {
+            max-height: 80vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .bubble-alert {
+            position: fixed;
+            background: white;
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1003;
+            opacity: 0;
+            animation: bubbleFadeIn 0.3s forwards;
+        }
+        
+        .bubble-alert::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: white;
+        }
+        
+        @keyframes bubbleFadeIn {
+            to { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(78, 205, 196, 0.7); }
+            50% { box-shadow: 0 0 35px rgba(78, 205, 196, 0.9); }
+        }
+        
+        .glow-guide {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+        
+        #envelope-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 75vw;
+            height: calc(75vw * 0.6);
+            max-width: 900px;
+            max-height: 540px;
+            z-index: 1001;
+            border-radius: 28px;
+            overflow: visible;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(145deg, #f8f4e9 0%, #fdfcf8 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f4e9"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23e8e0d0" stroke-width="0.5" opacity="0.3"/></svg>');
+            border-radius: 28px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+                inset 0 -1px 0 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: #ff6b6b;
+            border: 2px dashed white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 30;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+        }
+        
+        .postmark {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: #4ecdc4;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            z-index: 30;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+        }
+        
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 80%;
+            height: 0;
+            padding-bottom: 28%;
+            background: #5abf9a;
+            z-index: 10;
+            transition: transform 1.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: top center;
+            transform: translateX(-50%) rotateX(0deg);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            box-shadow: 
+                inset 0 -2px 0 0 #459c7a,
+                0 2px 10px rgba(90, 191, 154, 0.4);
+        }
+        
+        .bell {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: #ffd700;
+            text-shadow: 
+                0 0 8px rgba(255, 215, 0, 0.7),
+                0 0 16px rgba(255, 215, 0, 0.5);
+            z-index: 11;
+            pointer-events: none;
+            animation: bellGlow 2.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes bellGlow {
+            0% {
+                text-shadow: 
+                    0 0 8px rgba(255, 215, 0, 0.7),
+                    0 0 16px rgba(255, 215, 0, 0.5);
+            }
+            100% {
+                text-shadow: 
+                    0 0 12px rgba(255, 215, 0, 0.9),
+                    0 0 24px rgba(255, 215, 0, 0.7),
+                    0 0 32px rgba(255, 215, 0, 0.4);
+            }
+        }
+        
+        #envelope-container.opened .flap {
+            transform: translateX(-50%) rotateX(180deg) !important;
+        }
+        
+        /* ✨ 照片样式 */
+        .love-photo {
+            position: absolute;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 10;
+            
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        /* ✨【增强】关闭按钮样式 - 固定在屏幕右上角 */
+        #envelope-close-btn {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            width: 50px;
+            height: 50px;
+            background: #ff6b6b; /* 醒目珊瑚红 */
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1002;
+            /* 呼吸光效 */
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.7);
+            animation: closeButtonGlow 2s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+
+        #envelope-close-btn:hover {
+            background: #ff5252;
+            transform: scale(1.15);
+            box-shadow: 0 0 25px rgba(255, 107, 107, 0.9);
+        }
+
+        @keyframes closeButtonGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 107, 107, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(255, 107, 107, 0.9);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1.1rem; }
+            .moon-container { width: 140px; height: 140px; }
+            .stick-person { width: 60px; height: 120px; }
+            .stick-head { width: 30px; height: 30px; }
+            .stick-body, .stick-leg-left, .stick-leg-right { width: 2px; height: 45px; }
+            .stick-arms { width: 80px; height: 2px; }
+            .stick-hand-left { transform: translateX(-40px); }
+            .stick-hand-right { transform: translateX(28px); }
+            .lunar-eclipse-hint { 
+                font-size: 18px;
+                max-width: 250px;
+                padding: 8px 12px;
+            }
+            
+            .bubble-alert {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+            .bubble-alert::after {
+                border-width: 5px;
+            }
+            
+            .envelope-content {
+                font-size: 1.3rem;
+                padding: 30px 20px;
+            }
+            
+            .bell {
+                font-size: 22px;
+            }
+            
+            #envelope-close-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lake"></div>
+    <div id="stars"></div>
+    <div id="fireflies"></div>
+    <div id="peopleContainer"></div>
+    
+    <div class="container">
+        <h1 id="title">摘下月亮送给你</h1>
+        <p class="subtitle" id="subtitle">在这宁静的湖畔，为你摘下最亮的星月</p>
+        <div class="moon-container" id="moonContainer">
+            <div class="moon" id="moon">
+                <div class="crater"></div>
+                <div class="crater"></div>
+                <div class="crater"></div>
+            </div>
+        </div>
+        <button class="gift-button" id="giftBtn">点击摘下月亮</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const APP_CONFIG = {
+                correctPassword: '乐乐老公你最帅'
+            };
+            
+            const LOVE_LETTER = `亲爱的小霖老婆：<br><br>
+
+你是我遇到最特别的女孩，<br>
+是我在茫茫人海中找到的宝藏<br><br>
+
+每一天和你打游戏，和你聊天打电话，<br>
+我的世界就充满了阳光<br><br>
+
+水中月是天上月，眼前人是心上人<br>
+你说,小时候爸爸给你带来一颗特殊的"星星"<br>
+现在长大了,往后余生陪伴在你身边的男人换成了我<br>
+我用我的方式为你摘下一颗特殊的"月亮"<br><br>
+
+愿我们携手走过每一个春夏秋冬，<br>
+直到白发苍苍，依然相爱如初<br><br>
+
+永远爱你的老公 ❤️`;
+            
+            const elements = {
+                stars: document.getElementById('stars'),
+                fireflies: document.getElementById('fireflies'),
+                peopleContainer: document.getElementById('peopleContainer'),
+                title: document.getElementById('title'),
+                subtitle: document.getElementById('subtitle'),
+                moonContainer: document.getElementById('moonContainer'),
+                moon: document.getElementById('moon'),
+                giftBtn: document.getElementById('giftBtn')
+            };
+            
+            const CONFIG = {
+                starCount: 150,
+                fireflyCount: 8,
+                personWidth: 120,
+                personHeight: 220,
+                originalMoonSize: 380,
+                scaledMoonSize: 54,
+                armYOffset: 75,
+                armLength: 140,
+                moonHandOffsetY: -5
+            };
+            
+            const Utils = {
+                getRandom: (min, max) => Math.random() * (max - min) + min,
+                createElement: (tag, className, styles = {}) => {
+                    const el = document.createElement(tag);
+                    if (className) el.className = className;
+                    Object.assign(el.style, styles);
+                    return el;
+                },
+                getCenterPosition: (rect) => ({
+                    x: rect.left + rect.width / 2,
+                    y: rect.top + rect.height / 2
+                })
+            };
+            
+            function createStars() {
+                for (let i = 0; i < CONFIG.starCount; i++) {
+                    const star = Utils.createElement('div', 'star', {
+                        left: `${Utils.getRandom(0, 100)}%`,
+                        top: `${Utils.getRandom(0, 70)}%`,
+                        width: `${Utils.getRandom(1, 3)}px`,
+                        height: `${Utils.getRandom(1, 3)}px`,
+                        animation: `twinkle ${Utils.getRandom(2, 7)}s infinite ease-in-out`
+                    });
+                    elements.stars.appendChild(star);
+                }
+            }
+            
+            function createFireflies() {
+                for (let i = 0; i < CONFIG.fireflyCount; i++) {
+                    const firefly = Utils.createElement('div', 'firefly', {
+                        left: `${Utils.getRandom(0, 100)}%`,
+                        top: `${70 + Utils.getRandom(0, 30)}%`,
+                        width: `${Utils.getRandom(4, 8)}px`,
+                        height: `${Utils.getRandom(4, 8)}px`,
+                        animation: `fireflyFly ${Utils.getRandom(6, 14)}s infinite ease-in-out ${Utils.getRandom(0, 5)}s`
+                    });
+                    elements.fireflies.appendChild(firefly);
+                }
+            }
+            
+            function createStickPerson(leftPosition, headImageUrl = null) {
+              const person = Utils.createElement('div', 'stick-person', { left: leftPosition });
+              const head = Utils.createElement('div', 'stick-head');
+              
+              // 创建默认占位符（始终先创建）
+              const placeholder = Utils.createElement('div', '', {
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                width: '100%',
+                height: '100%',
+                background: 'linear-gradient(45deg, #ff6b6b, #4ecdc4)',
+                color: 'white',
+                fontWeight: 'bold',
+                fontSize: '20px',
+                position: 'absolute' // 关键：允许图片覆盖
+              });
+              placeholder.textContent = '👤';
+              head.appendChild(placeholder);
+            
+              // 尝试加载图片（如果有提供）
+              // ✅ 增强版：图片加载失败自动降级
+              if (headImageUrl) {
+                // 1️⃣ 创建图片元素（使用原生createElement避免Utils干扰）
+                const img = document.createElement('img');
+                img.src = headImageUrl;
+                img.alt = "头像";
+                
+                // 2️⃣ ⚠️ 三要素强制注入（缺一不可！）
+                img.setAttribute('style', `
+                  position: absolute !important;
+                  top: 0 !important;
+                  left: 0 !important;
+                  width: 100% !important;
+                  height: 100% !important;
+                  object-fit: cover !important;
+                  display: block !important;
+                  z-index: 9999 !important;
+                  pointer-events: none !important; /* 避免遮挡点击事件 */
+                `.replace(/\s+/g, ' ')); // 压缩空格避免解析问题
+                
+                // 3️⃣ ⚠️ 同步设置容器（必须在appendChild前！）
+                head.setAttribute('style', `
+                  position: relative !important;
+                  overflow: visible !important;
+                  width: 80px !important;
+                  height: 80px !important;
+                  z-index: 10000 !important;
+                `.replace(/\s+/g, ' '));
+                
+                head.appendChild(img);
+                
+                // 4️⃣ ⚠️ onload后二次加固（对抗后续样式覆盖）
+                img.onload = () => {
+                  setTimeout(() => {
+                    if (img.style.position !== 'absolute') {
+                      img.setAttribute('style', img.getAttribute('style'));
+                      head.setAttribute('style', head.getAttribute('style'));
+                    }
+                  }, 100);
+                };
+              }
+                
+                const body = Utils.createElement('div', 'stick-body');
+                const arms = Utils.createElement('div', 'stick-arms');
+                const handLeft = Utils.createElement('div', 'stick-hand-left');
+                const handRight = Utils.createElement('div', 'stick-hand-right');
+                const legLeft = Utils.createElement('div', 'stick-leg-left');
+                const legRight = Utils.createElement('div', 'stick-leg-right');
+                
+                person.append(head, body, arms, handLeft, handRight, legLeft, legRight);
+                return person;
+            }
+            
+            function getHandPosition(personRect, isLeftPerson = true) {
+                const centerX = personRect.left + personRect.width / 2;
+                const handY = personRect.top + CONFIG.armYOffset;
+                
+                if (isLeftPerson) {
+                    const rightHandX = centerX + CONFIG.armLength / 2;
+                    return { x: rightHandX, y: handY + CONFIG.moonHandOffsetY };
+                } else {
+                    const leftHandX = centerX - CONFIG.armLength / 2;
+                    return { x: leftHandX, y: handY + CONFIG.moonHandOffsetY };
+                }
+            }
+            
+            const UIController = {
+                fadeOut: () => {
+                    [elements.title, elements.subtitle, elements.giftBtn, elements.moonContainer].forEach(el => {
+                        el.classList.add('ui-fade');
+                        setTimeout(() => el.classList.add('ui-hidden'), 10);
+                    });
+                },
+                restore: () => {
+                    [elements.title, elements.subtitle, elements.giftBtn, elements.moonContainer].forEach(el => {
+                        el.classList.remove('ui-hidden', 'ui-fade');
+                        el.style.cssText = '';
+                    });
+                }
+            };
+            
+            function createLunarEclipseHint(moonElement) {
+                document.querySelectorAll('.lunar-eclipse-hint').forEach(el => el.remove());
+                
+                const hint = Utils.createElement('div', 'lunar-eclipse-hint');
+                hint.textContent = '手上的月球上似乎有什么异样，快点击看看';
+                document.body.appendChild(hint);
+                
+                function updateHintPosition() {
+                    const moonRect = moonElement.getBoundingClientRect();
+                    hint.style.left = `${moonRect.left + moonRect.width / 2}px`;
+                    hint.style.top = `${moonRect.bottom + 25}px`;
+                    hint.style.transform = 'translateX(-50%)';
+                }
+                
+                updateHintPosition();
+                return { element: hint, update: updateHintPosition };
+            }
+            
+            function showPasswordPrompt() {
+                if (document.getElementById('password-modal')) return;
+                
+                const modal = document.createElement('div');
+                modal.id = 'password-modal';
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.7);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 1000;
+                `;
+                
+                const content = document.createElement('div');
+                content.className = 'content';
+                content.style.cssText = `
+                    background: #1a237e;
+                    padding: 30px;
+                    border-radius: 20px;
+                    text-align: center;
+                    max-width: 90%;
+                    width: 320px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                    position: relative;
+                `;
+                
+                const title = document.createElement('h3');
+                title.textContent = '🔐 输入解锁密码';
+                title.style.cssText = 'color: white; margin-bottom: 20px; font-size: 1.4rem;';
+                
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.placeholder = '请输入密码';
+                input.style.cssText = `
+                    width: 100%;
+                    padding: 12px;
+                    border: 2px solid #4a6fa5;
+                    border-radius: 10px;
+                    background: rgba(255,255,255,0.9);
+                    font-size: 1.1rem;
+                    margin-bottom: 15px;
+                    outline: none;
+                    font-family: 'Microsoft YaHei', sans-serif;
+                `;
+                
+                input.addEventListener('focus', () => {
+                    setTimeout(() => {
+                        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+                
+                const errorMsg = document.createElement('div');
+                errorMsg.style.cssText = 'color: #ff6b6b; min-height: 20px; margin-bottom: 15px; font-size: 0.95rem;';
+                
+                const submitBtn = document.createElement('button');
+                submitBtn.textContent = '解锁信件';
+                submitBtn.style.cssText = `
+                    background: #4a6fa5;
+                    color: white;
+                    border: none;
+                    padding: 10px 25px;
+                    border-radius: 15px;
+                    cursor: pointer;
+                    font-size: 1.1rem;
+                    width: 100%;
+                    margin-top: 10px;
+                `;
+                
+                const backButton = document.createElement('button');
+                backButton.textContent = '← 返回';
+                backButton.style.cssText = `
+                    background: transparent;
+                    color: #aaa;
+                    border: none;
+                    padding: 8px 0;
+                    cursor: pointer;
+                    font-size: 0.95rem;
+                    margin-top: 10px;
+                    text-decoration: underline;
+                `;
+                backButton.onclick = (e) => {
+                    e.stopPropagation();
+                    modal.remove();
+                };
+                
+                submitBtn.onclick = () => {
+                    if (input.value.trim() === APP_CONFIG.correctPassword) {
+                        modal.remove();
+                        if (AnimationController.flyingMoon) {
+                            AnimationController.flyingMoon.style.opacity = '0';
+                            AnimationController.flyingMoon.style.pointerEvents = 'none';
+                        }
+                        elements.peopleContainer.innerHTML = '';
+                        document.querySelectorAll('.lunar-eclipse-hint').forEach(el => el.remove());
+                        showEnvelopeAnimation();
+                    } else {
+                        errorMsg.textContent = '密码错误，请重试';
+                        input.value = '';
+                        input.focus();
+                    }
+                };
+                
+                input.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') submitBtn.click();
+                });
+                
+                content.append(title, input, errorMsg, submitBtn, backButton);
+                modal.appendChild(content);
+                document.body.appendChild(modal);
+                input.focus();
+            }
+            
+            function createOpenParticles(x, y) {
+                const particleCount = 30;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 30 + Math.random() * 80;
+                    const startX = x + Math.cos(angle) * distance;
+                    const startY = y + Math.sin(angle) * distance;
+                    
+                    particle.style.left = `${startX}px`;
+                    particle.style.top = `${startY}px`;
+                    
+                    const size = 8 + Math.random() * 12;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    document.body.appendChild(particle);
+                    
+                    const endX = startX + (Math.random() - 0.5) * 150;
+                    const endY = startY - 150 - Math.random() * 150;
+                    
+                    particle.animate([
+                        { transform: 'translate(0, 0)', opacity: 1 },
+                        { transform: `translate(${endX - startX}px, ${endY - startY}px)`, opacity: 0 }
+                    ], {
+                        duration: 2500 + Math.random() * 1000,
+                        easing: 'ease-out'
+                    }).onfinish = () => {
+                        particle.remove();
+                    };
+                }
+            }
+            
+            function createAmbientEffects() {
+                document.querySelectorAll('.heart-particle, .ambient-star').forEach(el => el.remove());
+                
+                for (let i = 0; i < 25; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = `${100 + Math.random() * 20}%`;
+                    heart.style.fontSize = `${20 + Math.random() * 10}px`;
+                    heart.style.animationDelay = `${Math.random() * 10}s`;
+                    document.body.appendChild(heart);
+                }
+                
+                for (let i = 0; i < 50; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'ambient-star';
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.width = `${4 + Math.random() * 8}px`;
+                    star.style.height = star.style.width;
+                    star.style.animationDelay = `${Math.random() * 3}s`;
+                    star.style.background = 'white';
+                    document.body.appendChild(star);
+                }
+            }
+            
+            function removeAmbientEffects() {
+                document.querySelectorAll('.heart-particle, .ambient-star').forEach(el => el.remove());
+            }
+            
+            function closeEnvelopeAndReset() {
+                const envelope = document.getElementById('envelope-container');
+                const closeBtn = document.getElementById('envelope-close-btn');
+                if (envelope) envelope.remove();
+                if (closeBtn) closeBtn.remove();
+                document.querySelectorAll('.love-photo').forEach(el => el.remove());
+                removeAmbientEffects();
+                AnimationController.reset();
+            }
+
+            // ✨【核心】超大信封动画
+            function showEnvelopeAnimation() {
+                createAmbientEffects();
+                
+                const envelopeOuter = document.createElement('div');
+                envelopeOuter.id = 'envelope-container';
+                envelopeOuter.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 75vw;
+                    height: calc(75vw * 0.6);
+                    max-width: 900px;
+                    max-height: 540px;
+                    z-index: 1001;
+                    border-radius: 28px;
+                    overflow: visible;
+                    box-shadow: 
+                        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+                `;
+                
+                const envelopeBody = document.createElement('div');
+                envelopeBody.className = 'envelope-body';
+                
+                const stamp = document.createElement('div');
+                stamp.className = 'stamp';
+                stamp.textContent = '❤️';
+                
+                const postmark = document.createElement('div');
+                postmark.className = 'postmark';
+                postmark.innerHTML = 'LOVE小霖<br> ❤2026';
+                
+                envelopeBody.append(stamp, postmark);
+                
+                const flap = document.createElement('div');
+                flap.className = 'flap';
+                const bell = document.createElement('div');
+                bell.className = 'bell';
+                bell.textContent = '🔔';
+                flap.appendChild(bell);
+                
+                const content = document.createElement('div');
+                content.className = 'envelope-content';
+                content.innerHTML = '';
+                
+                envelopeBody.appendChild(content);
+                
+                envelopeOuter.appendChild(envelopeBody);
+                envelopeOuter.appendChild(flap);
+                document.body.appendChild(envelopeOuter);
+                
+                // ✨ 创建增强版关闭按钮（固定在屏幕右上角）
+                const closeBtn = document.createElement('button');
+                closeBtn.id = 'envelope-close-btn';
+                closeBtn.textContent = '×';
+                closeBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    closeEnvelopeAndReset();
+                };
+                document.body.appendChild(closeBtn);
+
+                setTimeout(() => {
+                    envelopeOuter.classList.add('opened');
+                    
+                    const rect = envelopeOuter.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height * 0.28;
+                    createOpenParticles(centerX, centerY);
+                    
+                    setTimeout(() => {
+                        typeWriterEffect(content, LOVE_LETTER, () => {
+                            setTimeout(() => {
+                                if (document.contains(envelopeOuter)) {
+                                    showFourImages(envelopeOuter);
+                                }
+                            }, 100);
+                        });
+                    }, 2600);
+                    
+                    setTimeout(() => {
+                        if (flap.parentNode) {
+                            flap.style.transition = 'opacity 0.5s';
+                            flap.style.opacity = '0';
+                            setTimeout(() => {
+                                if (flap.parentNode) flap.remove();
+                            }, 500);
+                        }
+                    }, 1400);
+                    
+                }, 300);
+            }
+
+            // ✨ 打字机效果
+            function typeWriterEffect(container, htmlText, onComplete) {
+                container.innerHTML = '';
+                
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = htmlText;
+                
+                let fullText = '';
+                function extractText(node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        fullText += node.textContent;
+                    } else if (node.nodeType === Node.ELEMENT_NODE) {
+                        if (node.tagName === 'BR') {
+                            fullText += '\n';
+                        } else {
+                            for (let child of node.childNodes) {
+                                extractText(child);
+                            }
+                        }
+                    }
+                }
+                extractText(tempDiv);
+                
+                const displayDiv = document.createElement('div');
+                container.appendChild(displayDiv);
+                
+                let i = 0;
+                const speed = 90;
+                
+                function type() {
+                    if (i < fullText.length) {
+                        const char = fullText.charAt(i);
+                        if (char === '\n') {
+                            displayDiv.appendChild(document.createElement('br'));
+                        } else {
+                            displayDiv.appendChild(document.createTextNode(char));
+                        }
+                        i++;
+                        container.scrollTop = container.scrollHeight;
+                        setTimeout(type, speed);
+                    } else {
+                        if (onComplete) onComplete();
+                    }
+                }
+                
+                type();
+            }
+
+            // ✨ 显示四张图片（16:9 + 更多在外）
+            // ✨ 显示四张图片（16:9 + 更多在外）
+            function showFourImages(envelopeContainer) {
+              if (!document.contains(envelopeContainer)) return;
+              
+              // === 🖼️【配置你的四张本地图片】===
+              // 请将你的四张图片放在与HTML文件相同的目录下或子目录中
+              // 支持的格式：jpg, jpeg, png, gif 等
+              const IMAGE_URLS = [
+                'images/photo1.jpg',    // 替换为你的第一张本地图片路径
+                'images/photo2.jpg',    // 替换为你的第二张本地图片路径
+                'images/photo3.jpg',    // 替换为你的第三张本地图片路径
+                'images/photo4.jpg'     // 替换为你的第四张本地图片路径
+              ];
+              // 使用提示：
+              // 1. 创建一个"images"文件夹与HTML文件放在同一目录
+              // 2. 将你的四张照片放入该文件夹并重命名为photo1.jpg...photo4.jpg
+              // 3. 或者修改上面的路径指向你已有的图片位置
+              //    例如: 'my_pictures/vacation.jpg' 或 './pictures/image1.png'
+              // ======================================
+              
+              envelopeContainer.querySelectorAll('.love-photo').forEach(el => el.remove());
+              const isMobile = window.innerWidth < 600;
+              const imgWidth = isMobile ? 240 : 280; // 缩小
+              const imgHeight = imgWidth * 9 / 16; // 158px
+              const halfWidth = imgWidth / 2;
+              const verticalOffset = isMobile ? -60 : -80; // 更靠外
+              
+              const rect = envelopeContainer.getBoundingClientRect();
+              const containerWidth = rect.width;
+              const containerHeight = rect.height;
+              
+              const positions = [
+                { x: -(halfWidth + 60), y: verticalOffset }, // 左上：仅 60px 在内
+                { x: -(halfWidth + 60), y: containerHeight - imgHeight - verticalOffset }, // 左下
+                { x: containerWidth - halfWidth + 60, y: verticalOffset }, // 右上
+                { x: containerWidth - halfWidth + 60, y: containerHeight - imgHeight - verticalOffset } // 右下
+              ];
+              
+              positions.forEach((pos, index) => {
+                const img = document.createElement('img');
+                img.src = IMAGE_URLS[index] || 'https://via.placeholder.com/1920x1080/e0e0e0/999999?text=Missing';
+                img.className = 'love-photo';
+                img.style.cssText = `
+                  position: absolute;
+                  top: ${pos.y}px;
+                  left: ${pos.x}px;
+                  width: ${imgWidth}px;
+                  height: ${imgHeight}px;
+                  object-fit: cover;
+                  border-radius: 12px;
+                  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+                  cursor: pointer;
+                  opacity: 0;
+                  transform: scale(0.9);
+                  transition: opacity 0.6s ease, transform 0.6s ease;
+                  z-index: 10;
+                `;
+                
+                img.onerror = () => {
+                  img.src = 'https://via.placeholder.com/1920x1080/e0e0e0/999999?text=Load+Failed';
+                };
+                
+                img.addEventListener('click', (e) => {
+                  e.stopPropagation();
+                  openLightbox(index);
+                });
+                
+                envelopeContainer.appendChild(img);
+                
+                // 渐显（每张间隔 0.5 秒）
+                setTimeout(() => {
+                  if (document.contains(img)) {
+                    img.style.opacity = '1';
+                    img.style.transform = 'scale(1)';
+                  }
+                }, index * 1500);
+              });
+            }
+
+            // ✨ 图片放大预览
+            function openLightbox(index) {
+                document.querySelectorAll('.lightbox-overlay').forEach(el => el.remove());
+
+                const photoElements = Array.from(document.querySelectorAll('.love-photo'));
+                if (photoElements.length === 0) return;
+
+                const src = photoElements[index]?.src || photoElements[0].src;
+
+                const overlay = document.createElement('div');
+                overlay.className = 'lightbox-overlay';
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.92);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 2000;
+                    opacity: 0;
+                    animation: fadeIn 0.3s forwards;
+                `;
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.style.cssText = `
+                    max-width: 95vw;
+                    max-height: 90vh;
+                    object-fit: contain;
+                    border-radius: 12px;
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+                    cursor: pointer;
+                    opacity: 0;
+                    animation: zoomIn 0.4s 0.1s forwards;
+                `;
+
+                const closeLightbox = () => {
+                    overlay.style.animation = 'fadeOut 0.3s forwards';
+                    img.style.animation = 'zoomOut 0.3s forwards';
+                    setTimeout(() => {
+                        if (overlay.parentNode) overlay.remove();
+                    }, 300);
+                };
+
+                overlay.addEventListener('click', closeLightbox);
+                img.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    closeLightbox();
+                });
+
+                overlay.appendChild(img);
+                document.body.appendChild(overlay);
+
+                if (!document.getElementById('lightbox-styles')) {
+                    const style = document.createElement('style');
+                    style.id = 'lightbox-styles';
+                    style.textContent = `
+                        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+                        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+                        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+                        @keyframes zoomOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.8); } }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+            
+            const AnimationController = {
+                isAnimating: false,
+                isExpanding: false,
+                leftPerson: null,
+                flyingMoon: null,
+                eclipseHint: null,
+                
+                startPickupSequence: () => {
+                    if (AnimationController.isAnimating) return;
+                    AnimationController.isAnimating = true;
+                    
+                    elements.moon.style.animation = 'none';
+                    UIController.fadeOut();
+                    
+                    const leftPerson = createStickPerson('30%', 'images/avatar_left.jpg');
+                    const rightPerson = createStickPerson('70%', 'images/avatar_right.jpg');
+                    elements.peopleContainer.append(leftPerson, rightPerson);
+                    
+                    const moonRect = elements.moon.getBoundingClientRect();
+                    const moonStartX = moonRect.left + moonRect.width / 2;
+                    const moonStartY = moonRect.top + moonRect.height / 2;
+                    
+                    AnimationController.flyingMoon = elements.moon.cloneNode(true);
+                    Object.assign(AnimationController.flyingMoon.style, {
+                        position: 'absolute',
+                        width: `${CONFIG.originalMoonSize}px`,
+                        height: `${CONFIG.originalMoonSize}px`,
+                        zIndex: '30',
+                        left: `${moonStartX - CONFIG.originalMoonSize / 2}px`,
+                        top: `${moonStartY - CONFIG.originalMoonSize / 2}px`,
+                        animation: 'none'
+                    });
+                    document.body.appendChild(AnimationController.flyingMoon);
+                    elements.moon.style.display = 'none';
+                    
+                    const leftPersonRect = leftPerson.getBoundingClientRect();
+                    const leftHandX = leftPersonRect.left + leftPersonRect.width / 2 + CONFIG.armLength / 2;
+                    const leftHandY = leftPersonRect.top + CONFIG.armYOffset + CONFIG.moonHandOffsetY;
+                    
+                    AnimationController.flyingMoon.animate([
+                        { 
+                            left: `${moonStartX - CONFIG.originalMoonSize / 2}px`,
+                            top: `${moonStartY - CONFIG.originalMoonSize / 2}px`,
+                            width: `${CONFIG.originalMoonSize}px`,
+                            height: `${CONFIG.originalMoonSize}px`
+                        },
+                        { 
+                            left: `${leftHandX - CONFIG.scaledMoonSize / 2}px`,
+                            top: `${leftHandY - CONFIG.scaledMoonSize / 2}px`,
+                            width: `${CONFIG.scaledMoonSize}px`,
+                            height: `${CONFIG.scaledMoonSize}px`
+                        }
+                    ], {
+                        duration: 1500,
+                        easing: 'ease-out'
+                    }).onfinish = () => {
+                        AnimationController.flyingMoon.style.left = `${leftHandX - CONFIG.scaledMoonSize / 2}px`;
+                        AnimationController.flyingMoon.style.top = `${leftHandY - CONFIG.scaledMoonSize / 2}px`;
+                        AnimationController.flyingMoon.style.width = `${CONFIG.scaledMoonSize}px`;
+                        AnimationController.flyingMoon.style.height = `${CONFIG.scaledMoonSize}px`;
+                        
+                        const rightPersonRect = rightPerson.getBoundingClientRect();
+                        const rightHandTargetX = rightPersonRect.left + rightPersonRect.width / 2 - CONFIG.armLength / 2 - CONFIG.scaledMoonSize / 2;
+                        const rightHandTargetY = rightPersonRect.top + CONFIG.armYOffset + CONFIG.moonHandOffsetY - CONFIG.scaledMoonSize / 2;
+                        
+                        const targetLeftX = rightPersonRect.left - CONFIG.personWidth - 20;
+                        const targetLeftPercent = (targetLeftX / window.innerWidth) * 100;
+                        
+                        const startLeftPercent = 30;
+                        const startTime = performance.now();
+                        const duration = 1500;
+                        
+                        function animate(timestamp) {
+                            const elapsed = timestamp - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const easedProgress = 1 - Math.pow(1 - progress, 2);
+                            
+                            const currentLeftPercent = startLeftPercent + (targetLeftPercent - startLeftPercent) * easedProgress;
+                            const currentMoonX = (leftHandX - CONFIG.scaledMoonSize / 2) + (rightHandTargetX - (leftHandX - CONFIG.scaledMoonSize / 2)) * easedProgress;
+                            const currentMoonY = (leftHandY - CONFIG.scaledMoonSize / 2) + (rightHandTargetY - (leftHandY - CONFIG.scaledMoonSize / 2)) * easedProgress;
+                            
+                            leftPerson.style.left = `${currentLeftPercent}%`;
+                            AnimationController.flyingMoon.style.left = `${currentMoonX}px`;
+                            AnimationController.flyingMoon.style.top = `${currentMoonY}px`;
+                            
+                            if (progress < 1) {
+                                requestAnimationFrame(animate);
+                            } else {
+                                leftPerson.style.left = `${targetLeftPercent}%`;
+                                AnimationController.flyingMoon.style.left = `${rightHandTargetX}px`;
+                                AnimationController.flyingMoon.style.top = `${rightHandTargetY}px`;
+                                
+                                AnimationController.startRealisticLunarEclipse();
+                            }
+							
+                        }
+                        
+                        requestAnimationFrame(animate);
+                    };
+                },
+                
+                startRealisticLunarEclipse: () => {
+                    if (!AnimationController.flyingMoon) return;
+                    
+                    AnimationController.flyingMoon.removeEventListener('click', AnimationController.handleMoonClick);
+                    AnimationController.flyingMoon.style.animation = 'lunarEclipseRealistic 6s ease-in-out forwards';
+                    
+                    setTimeout(() => {
+                        if (AnimationController.flyingMoon) {
+                            AnimationController.flyingMoon.style.animation = 'eclipsePulse 3s ease-in-out infinite';
+                        }
+                    }, 6000);
+
+                    setTimeout(() => {
+                        if (!AnimationController.flyingMoon) return;
+
+                        AnimationController.eclipseHint = createLunarEclipseHint(AnimationController.flyingMoon);
+                        AnimationController.flyingMoon.addEventListener('click', AnimationController.handleMoonClick);
+                        AnimationController.flyingMoon.style.cursor = 'pointer';
+                        AnimationController.flyingMoon.style.animation = 'lunarEclipseRealistic 6s ease-in-out forwards, moonHintGlow 2s ease-in-out infinite';
+                    }, 1000);
+                },
+
+                handleMoonClick: function() {
+                    if (AnimationController.eclipseHint && AnimationController.eclipseHint.element) {
+                        AnimationController.eclipseHint.element.remove();
+                        AnimationController.eclipseHint = null;
+                    }
+                    if (AnimationController.flyingMoon) {
+                        AnimationController.flyingMoon.style.animation = 'eclipsePulse 3s ease-in-out infinite';
+                    }
+                    elements.peopleContainer.innerHTML = '';
+                    AnimationController.startMoonExpandAnimation();
+                },
+
+                startMoonExpandAnimation: () => {
+                    document.querySelectorAll('.lunar-eclipse-hint').forEach(el => el.remove());
+                    
+                    if (AnimationController.isExpanding) return;
+                    AnimationController.isExpanding = true;
+                    
+                    const moon = AnimationController.flyingMoon;
+                    if (!moon) return;
+                    
+                    const currentRect = moon.getBoundingClientRect();
+                    const currentLeft = currentRect.left;
+                    const currentTop = currentRect.top;
+                    const currentWidth = currentRect.width;
+                    const currentHeight = currentRect.height;
+                    
+                    moon.style.position = 'fixed';
+                    moon.style.left = `${currentLeft}px`;
+                    moon.style.top = `${currentTop}px`;
+                    moon.style.width = `${currentWidth}px`;
+                    moon.style.height = `${currentHeight}px`;
+                    
+                    const overlay = document.createElement('div');
+                    overlay.style.cssText = `
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: center;
+                        color: white;
+                        text-align: center;
+                        padding: 20px;
+                        box-sizing: border-box;
+                        pointer-events: none;
+                        z-index: 10;
+                    `;
+                    moon.appendChild(overlay);
+                    
+                    const title = document.createElement('div');
+                    title.textContent = '🌙 月亮已为你摘下！';
+                    title.style.cssText = `
+                        font-size: 1.8rem;
+                        margin-bottom: 20px;
+                        text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+                        font-weight: bold;
+                        opacity: 0;
+                        transform: translateY(20px);
+                        transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), 
+                                    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+                        pointer-events: none;
+                    `;
+                    
+                    const subtitle = document.createElement('div');
+                    subtitle.textContent = '愿这温柔的月光，照亮你的每个夜晚';
+                    subtitle.style.cssText = `
+                        font-size: 1.2rem;
+                        opacity: 0;
+                        transform: translateY(20px);
+                        transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.05s,
+                                    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.05s;
+                        max-width: 90%;
+                        line-height: 1.5;
+                        margin-bottom: 30px;
+                        pointer-events: none;
+                    `;
+                    
+                    const buttonContainer = document.createElement('div');
+                    buttonContainer.style.cssText = `
+                        display: flex;
+                        gap: 20px;
+                        opacity: 0;
+                        transform: translateY(20px);
+                        transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.1s,
+                                    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.1s;
+                        pointer-events: none;
+                    `;
+                    
+                    const unlockBtn = document.createElement('button');
+                    unlockBtn.textContent = '温柔拆开信封';
+                    unlockBtn.style.cssText = `
+                        background: rgba(100, 200, 255, 0.9);
+                        color: white;
+                        border: none;
+                        padding: 10px 25px;
+                        border-radius: 22px;
+                        cursor: pointer;
+                        font-weight: bold;
+                        font-size: 1.1rem;
+                        box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+                        transition: all 0.2s;
+                    `;
+                    unlockBtn.onmouseover = () => unlockBtn.style.transform = 'scale(1.05)';
+                    unlockBtn.onmouseout = () => unlockBtn.style.transform = 'scale(1)';
+                    unlockBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        document.querySelectorAll('.bubble-alert').forEach(el => el.remove());
+                        showPasswordPrompt();
+                    };
+                    
+                    const skipBtn = document.createElement('button');
+                    skipBtn.textContent = '暴力破解信封';
+                    skipBtn.style.cssText = `
+                        background: rgba(255, 255, 255, 0.9);
+                        color: #2c3e50;
+                        border: none;
+                        padding: 10px 25px;
+                        border-radius: 22px;
+                        cursor: pointer;
+                        font-weight: bold;
+                        font-size: 1.1rem;
+                        box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+                        transition: all 0.2s;
+                        position: relative;
+                    `;
+
+                    let clickCount = 0;
+                    const messages = [
+                        "你要跳过密码吗？",
+                        "你真的要跳过密码吗？",
+                        "你真的确定要跳过密码打开信封吗？",
+                        "好吧我同意了，再点一次拆开信封"
+                    ];
+
+                    const baseTranslateX = 140;
+                    const baseScale = 2.2;
+
+                    function clearAllBubbles() {
+                        document.querySelectorAll('.bubble-alert').forEach(el => el.remove());
+                    }
+
+                    function triggerShakeWithBase(element) {
+                        element.style.animation = 'none';
+                        void element.offsetWidth;
+                        const animName = 'shakeWithBase_' + Date.now();
+                        const style = document.createElement('style');
+                        style.textContent = `
+                            @keyframes ${animName} {
+                                0%, 100% { transform: translateX(${baseTranslateX}px) scale(${baseScale}); }
+                                20%, 60% { transform: translateX(${baseTranslateX - 5}px) scale(${baseScale}); }
+                                40%, 80% { transform: translateX(${baseTranslateX + 5}px) scale(${baseScale}); }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                        element.style.animation = `${animName} 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both`;
+                        element.addEventListener('animationend', () => {
+                            style.remove();
+                            element.style.transform = `translateX(${baseTranslateX}px) scale(${baseScale})`;
+                        }, { once: true });
+                    }
+
+                    skipBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        if (clickCount < 4) {
+                            clickCount++;
+                            const tx = 35 * clickCount;
+                            const sc = 1 + clickCount * 0.3;
+                            skipBtn.style.transform = `translateX(${tx}px) scale(${sc})`;
+                            if (clickCount === 1) skipBtn.classList.add('glow-guide');
+                            clearAllBubbles();
+                            const rect = skipBtn.getBoundingClientRect();
+                            const alert = document.createElement('div');
+                            alert.className = 'bubble-alert';
+                            alert.textContent = messages[clickCount - 1];
+                            alert.style.left = `${rect.left + rect.width / 2}px`;
+                            alert.style.top = `${rect.bottom + 5}px`;
+                            document.body.appendChild(alert);
+                            if (clickCount === 4) {
+                                skipBtn.style.background = '#4ecdc4';
+                                skipBtn.style.color = 'white';
+                                skipBtn.classList.remove('glow-guide');
+                                skipBtn.style.transform = `translateX(${baseTranslateX}px) scale(${baseScale})`;
+                            }
+                        } else {
+                            triggerShakeWithBase(skipBtn);
+                            clearAllBubbles();
+                            const rect = skipBtn.getBoundingClientRect();
+                            const finalAlert = document.createElement('div');
+                            finalAlert.className = 'bubble-alert';
+                            finalAlert.textContent = '骗你的^▽^，这不是羊，不能作弊，老老实实问你的乐乐老公拿密码';
+                            finalAlert.style.left = `${rect.left + rect.width / 2}px`;
+                            finalAlert.style.top = `${rect.bottom + 5}px`;
+                            document.body.appendChild(finalAlert);
+                            setTimeout(() => finalAlert.remove(), 2000);
+                        }
+                    };
+
+                    skipBtn.onmouseover = () => {
+                        if (clickCount < 4) {
+                            const tx = 35 * clickCount;
+                            const sc = 1 + clickCount * 0.3;
+                            skipBtn.style.transform = `translateX(${tx}px) scale(${sc})`;
+                            clearAllBubbles();
+                        } else {
+                            triggerShakeWithBase(skipBtn);
+                            clearAllBubbles();
+                        }
+                    };
+
+                    skipBtn.onmouseout = () => {
+                        if (clickCount < 4) {
+                            const tx = 35 * clickCount;
+                            const sc = 1 + clickCount * 0.3;
+                            skipBtn.style.transform = `translateX(${tx}px) scale(${sc})`;
+                        } else {
+                            skipBtn.style.transform = `translateX(${baseTranslateX}px) scale(${baseScale})`;
+                        }
+                    };
+
+                    buttonContainer.appendChild(unlockBtn);
+                    buttonContainer.appendChild(skipBtn);
+                    
+                    overlay.appendChild(title);
+                    overlay.appendChild(subtitle);
+                    overlay.appendChild(buttonContainer);
+                    
+                    requestAnimationFrame(() => {
+                        moon.style.transition = 'all 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                        moon.style.top = '50%';
+                        moon.style.left = '50%';
+                        moon.style.width = '50vw';
+                        moon.style.height = '50vw';
+                        moon.style.transform = 'translate(-50%, -50%)';
+                        moon.style.borderRadius = '50%';
+                        moon.style.zIndex = '150';
+                        moon.style.background = 'radial-gradient(circle at 30% 30%, #d98a6a, #c96a4a, #b84a3a, #a83a2a)';
+                        moon.style.boxShadow = '0 0 50px #d98a6a, 0 0 100px #c96a4a';
+                        moon.style.filter = 'brightness(0.75) saturate(1.4)';
+                        moon.style.display = 'block';
+                        moon.style.color = 'white';
+                        moon.style.textAlign = 'center';
+                        moon.style.padding = '0';
+                        
+                        requestAnimationFrame(() => {
+                            overlay.style.pointerEvents = 'auto';
+                            title.style.opacity = '1';
+                            title.style.transform = 'translateY(0)';
+                            title.style.pointerEvents = 'auto';
+                            
+                            subtitle.style.opacity = '1';
+                            subtitle.style.transform = 'translateY(0)';
+                            subtitle.style.pointerEvents = 'auto';
+                            
+                            buttonContainer.style.opacity = '1';
+                            buttonContainer.style.transform = 'translateY(0)';
+                            buttonContainer.style.pointerEvents = 'auto';
+                        });
+                    });
+                },
+                
+                reset: () => {
+                    AnimationController.isAnimating = false;
+                    AnimationController.isExpanding = false;
+                    
+                    document.querySelectorAll('.lunar-eclipse-hint').forEach(el => el.remove());
+                    AnimationController.eclipseHint = null;
+                    
+                    if (AnimationController.flyingMoon) {
+                        AnimationController.flyingMoon.removeEventListener('click', AnimationController.handleMoonClick);
+                        AnimationController.flyingMoon.style.cursor = '';
+                        AnimationController.flyingMoon.style.animation = '';
+                    }
+                    
+                    UIController.restore();
+                    elements.moon.style.cssText = 'display: block; animation: float 8s ease-in-out infinite;';
+                    
+                    if (AnimationController.flyingMoon && AnimationController.flyingMoon.parentNode) {
+                        AnimationController.flyingMoon.remove();
+                    }
+                    
+                    elements.peopleContainer.innerHTML = '';
+                    AnimationController.leftPerson = null;
+                }
+            };
+            
+            function bindEvents() {
+                const pickupHandler = (e) => {
+                    e.stopPropagation();
+                    AnimationController.startPickupSequence();
+                };
+                
+                elements.giftBtn.addEventListener('click', pickupHandler);
+                elements.moonContainer.addEventListener('click', pickupHandler);
+                
+                document.addEventListener('mousemove', (e) => {
+                    if (AnimationController.isAnimating) return;
+                    
+                    const mouseX = e.clientX / window.innerWidth;
+                    const mouseY = e.clientY / window.innerHeight;
+                    
+                    document.querySelectorAll('.star').forEach(star => {
+                        const speed = parseFloat(star.style.width) / 10;
+                        const x = parseFloat(star.style.left) + (mouseX - 0.5) * speed;
+                        const y = parseFloat(star.style.top) + (mouseY - 0.5) * speed;
+                        star.style.left = `${Math.max(0, Math.min(100, x))}%`;
+                        star.style.top = `${Math.max(0, Math.min(70, y))}%`;
+                    });
+                    
+                    elements.moon.style.transform = `translate(${(mouseX - 0.5) * 15}px, ${(mouseY - 0.5) * 8}px)`;
+                });
+            }
+            
+            function init() {
+                createStars();
+                createFireflies();
+                bindEvents();
+            }
+            
+            init();
+        });
+    </script>
+</body>
+</html>
